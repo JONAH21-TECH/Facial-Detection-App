@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const MODEL_URL = "/model/exp-2.onnx";
+const MODEL_URL = "/exp-2.onnx";
 // The trained class is named "Jonathan 0"; the trailing number is dropped for display.
 const DISPLAY_NAMES = ["Jonathan"];
 const COLORS = ["#22C3A6", "#F2B01E", "#E4572E", "#3A8FB7"];
@@ -16,7 +16,7 @@ function getSession() {
   if (session) return Promise.resolve(session);
   if (!loading) {
     $("modelStatus").textContent = "Loading the model (about 10 MB)...";
-    ort.env.wasm.wasmPaths = "/vendor/"; ort.env.wasm.numThreads = 1;
+    ort.env.wasm.wasmPaths = "/"; ort.env.wasm.numThreads = 1;
     loading = ort.InferenceSession.create(MODEL_URL, { executionProviders: ["wasm"], graphOptimizationLevel: "all" })
       .then(s => { session = s; $("modelStatus").textContent = "Model ready. It runs on your device and works offline."; return s; })
       .catch(() => { loading = null; $("modelStatus").textContent = "The model could not be loaded."; throw new Error("Could not load the model. Check your connection and try again."); });
